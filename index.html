@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luyện thi AWS Practitioner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">CLF</div>
+      <div class="brand-txt">
+        <b>Luyện thi AWS Practitioner</b>
+        <span>CLF-C02 · vi</span>
+      </div>
+    </div>
+    <nav class="navscroll" id="nav" aria-label="Điều hướng chính"></nav>
+    <div class="sb-foot">
+      <button class="btn ghost sm" id="themeBtn" title="Đổi nền sáng/tối" aria-label="Đổi nền sáng tối">Nền tối</button>
+      <span class="spacer"></span>
+      <button class="btn ghost sm" id="resetBtn" title="Xoá toàn bộ tiến độ đã lưu">Xoá tiến độ</button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="btn ghost menubtn" id="menuBtn" aria-label="Mở menu">☰</button>
+      <div class="crumb" id="crumb"><b>Tổng quan</b></div>
+      <span class="spacer"></span>
+      <button class="searchbtn" id="searchBtn" aria-label="Tìm kiếm">
+        <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 L17 17"/></svg>
+        <span class="lbl">Tìm bài học, dịch vụ, câu hỏi</span><kbd>Ctrl K</kbd>
+      </button>
+      <a class="btn primary" href="#thi-thu">Thi thử</a>
+    </header>
+
+    <div id="view">
+      <div class="page">
+        <div class="ph">
+          <span class="eyebrow">AWS Certified Cloud Practitioner · CLF-C02</span>
+          <h1>Ôn tập có hệ thống, hiểu bản chất trước khi học thuộc</h1>
+          <p>Toàn bộ nội dung bám theo 8 buổi slide của khoá học, bổ sung những phần đề thi CLF-C02 có hỏi mà slide chưa phủ. Mỗi bài đều giải thích <em>vì sao</em> AWS thiết kế như vậy, kèm bẫy thường gặp trong đề.</p>
+        </div>
+        <div class="grid g4">
+          <div class="tile blue"><span class="stripe"></span><span class="k">Số câu</span><span class="v">65</span><span class="s">50 câu tính điểm + 15 câu thử nghiệm</span></div>
+          <div class="tile"><span class="stripe"></span><span class="k">Thời gian</span><span class="v">90<small style="font-size:14px"> phút</small></span><span class="s">≈ 83 giây mỗi câu</span></div>
+          <div class="tile good"><span class="stripe"></span><span class="k">Điểm đạt</span><span class="v">700</span><span class="s">thang 100 – 1000, đạt / không đạt</span></div>
+          <div class="tile warn"><span class="stripe"></span><span class="k">Lệ phí</span><span class="v">100<small style="font-size:14px"> USD</small></span><span class="s">chứng chỉ có hiệu lực 3 năm</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="ovl" id="pal" hidden>
+  <div class="pal" role="dialog" aria-label="Tìm kiếm">
+    <input id="palIn" type="text" placeholder="Tìm bài học, dịch vụ AWS, khái niệm…" autocomplete="off" spellcheck="false">
+    <div class="palres" id="palRes"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data/curriculum.js"></script>
+<script src="js/data/lessons-a.js"></script>
+<script src="js/data/lessons-b.js"></script>
+<script src="js/data/lessons-c.js"></script>
+<script src="js/data/lessons-d.js"></script>
+<script src="js/data/lessons-e.js"></script>
+<script src="js/data/questions.js"></script>
+<script src="js/data/flashcards.js"></script>
+<script src="js/data/glossary.js"></script>
+<script src="js/app.js"></script>
+<script src="js/views.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/tools.js"></script>
+</body>
+</html>
