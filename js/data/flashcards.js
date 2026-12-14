@@ -206,3 +206,29 @@ AWSX.addC('m10',[
 ['AWS Compute Optimizer làm gì?','Phân tích dữ liệu sử dụng thật từ CloudWatch để khuyến nghị <b>right-sizing</b>, kèm mức tiết kiệm dự kiến và mức rủi ro hiệu năng.'],
 ['AWS Control Tower làm gì?','Dựng sẵn một <b>landing zone</b> nhiều account theo best practice: log tập trung, guardrail, và account factory để tạo account mới theo khuôn mẫu.']
 ]);
+
+/* Bổ sung cho các bài chuyên sâu ngoài slide */
+AWSX.addC('m4',[
+['Lớp nào là lớp DUY NHẤT chặn được một IP cụ thể?','<b>Network ACL</b> — vì nó có luật DENY. Security Group chỉ có luật ALLOW nên không viết được luật chặn.'],
+['KMS hay CloudHSM?','<b>CloudHSM</b> khi quy định buộc tổ chức là bên duy nhất giữ khoá, cần single-tenant HSM hoặc FIPS 140-2 Level 3. Mọi trường hợp khác dùng <b>KMS</b>.'],
+['Malware trong VPC gọi ra tên miền lạ — chặn bằng gì?','<b>Route 53 Resolver DNS Firewall</b>. Security Group outbound cũng chặn được nhưng phải biết trước IP, mà tên miền độc hại đổi IP liên tục.']
+]);
+AWSX.addC('m7',[
+['Elastic Beanstalk khác CloudFormation thế nào?','<b>Beanstalk</b> là PaaS: đưa code lên, nó tự quyết kiến trúc. <b>CloudFormation</b> là IaC: bạn mô tả chính xác muốn gì. Hạ tầng Beanstalk dựng ra vẫn là tài nguyên thật bạn sửa được.'],
+['Amazon Lightsail hợp với ai?','Người cần <b>máy chủ ảo giá cố định hằng tháng</b>, có blueprint WordPress và LAMP sẵn. Từ khoá: người mới, website đơn giản, chi phí dễ dự đoán.'],
+['AWS Batch khác Lambda ở đâu?','<b>Batch</b> không giới hạn thời gian chạy, có hàng đợi và độ ưu tiên sẵn, chạy được trên Spot. <b>Lambda</b> tối đa 15 phút.'],
+['AWS Launch Wizard làm gì?','Trình hướng dẫn cấp phát tài nguyên cho ứng dụng bên thứ ba như <b>SAP</b> và <b>Microsoft SQL Server</b> — hỏi vài câu rồi dựng bằng CloudFormation.']
+]);
+AWSX.addC('m9',[
+['Amazon MQ dùng khi nào?','Khi chuyển ứng dụng cũ đã viết cho <b>ActiveMQ hoặc RabbitMQ</b> (JMS, AMQP) lên cloud <b>mà không sửa code</b>. Hệ thống mới thì dùng SQS và SNS.'],
+['Visibility timeout của SQS là gì?','Khi consumer lấy tin nhắn, tin nhắn bị <b>ẩn đi</b> thay vì xoá. Xử lý xong thì xoá; consumer chết giữa chừng thì tin nhắn hiện lại cho consumer khác.'],
+['Kinesis Data Streams khác Data Firehose?','<b>Firehose</b> nạp thẳng vào S3, Redshift, OpenSearch — không cần viết code. <b>Data Streams</b> cho xử lý tuỳ biến và nhiều consumer cùng đọc một luồng.'],
+['Năm chặng của đường ống dữ liệu trên AWS?','Thu nhận (Kinesis, MSK, DataSync, DMS) → Lưu trữ (S3, Lake Formation) → Dọn dẹp (Glue) → Truy vấn (Athena, Redshift, EMR, OpenSearch) → Trình bày (QuickSight).'],
+['AWS Lake Formation giải bài toán gì mà S3 không giải được?','Phân quyền tới <b>mức bảng, cột và dòng</b>. Bucket policy chỉ nói được ai đọc được thư mục nào.'],
+['Glue có mấy phần?','<b>Glue ETL</b> chạy job biến đổi dữ liệu, và <b>Glue Data Catalog</b> là từ điển metadata mà Athena, Redshift Spectrum và EMR cùng đọc. Crawler tự quét S3 điền vào catalog.'],
+['Khi nào KHÔNG chọn SageMaker?','Gần như luôn luôn, trừ khi đề nói rõ cần <b>tự huấn luyện mô hình riêng</b>. Luôn xét tầng AI dùng sẵn trước, rồi Bedrock, cuối cùng mới tới SageMaker.'],
+['Bedrock khác Amazon Q thế nào?','<b>Bedrock</b> là nguyên liệu cho lập trình viên — API tới foundation model. <b>Amazon Q</b> là món đã nấu — ứng dụng dùng ngay, không cần lập trình.'],
+['Ba kiểu triển khai của CodeDeploy?','<b>In-place</b> rẻ nhất nhưng rollback chậm · <b>Blue/green</b> rollback tức thì, tốn gấp đôi lúc chuyển · <b>Canary</b> thử trên phần nhỏ traffic trước.'],
+['CodePipeline tự build và deploy không?','<b>Không</b> — nó là nhạc trưởng: phát hiện commit mới, gọi CodeBuild, chờ kết quả, rồi gọi CodeDeploy.'],
+['CodeArtifact, ECR và S3 lưu gì?','<b>CodeArtifact</b> lưu thư viện và package (npm, pip, Maven) · <b>ECR</b> lưu container image · <b>S3</b> lưu artifact build và mọi thứ khác.']
+]);

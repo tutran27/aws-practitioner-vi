@@ -95,7 +95,24 @@ body:`
 <p>Trong kiến trúc truyền thống, để vào máy ở private subnet bạn cần một <em>bastion host</em> ở public subnet với port 22 mở ra Internet. Bastion host là một mục tiêu tấn công, cần vá, cần quản lý key, và cần theo dõi. Session Manager <strong>loại bỏ hoàn toàn</strong> nhu cầu đó: instance chỉ cần có SSM Agent và một IAM role, không cần đường vào nào từ ngoài.</p></div>
 
 <h2>AWS Service Catalog</h2>
-<p>Nơi quản trị viên tạo một danh mục các sản phẩm đã được phê duyệt — ví dụ "một EC2 đúng chuẩn công ty" hoặc "một VPC theo mẫu bảo mật". Người dùng chỉ chọn từ danh mục, nên họ triển khai nhanh mà không thoát khỏi khuôn khổ quản trị. Thường dùng cùng CloudFormation và Control Tower.</p>
+<p>Service Catalog giải một mâu thuẫn quen thuộc: đội phát triển muốn tự cấp phát tài nguyên ngay, còn đội bảo mật muốn mọi thứ đúng chuẩn. Quản trị viên tạo sẵn một <strong>danh mục sản phẩm đã được phê duyệt</strong> — mỗi sản phẩm thực chất là một template CloudFormation, ví dụ "một EC2 đúng chuẩn công ty" hoặc "một VPC theo mẫu bảo mật đã duyệt".</p>
+<div class="kv">
+  <div><b>Portfolio</b><span>Nhóm các sản phẩm và gán quyền cho từng nhóm người dùng. Đội dev thấy danh mục khác đội phân tích dữ liệu</span></div>
+  <div><b>Launch constraint</b><span>Người dùng triển khai sản phẩm bằng quyền của một IAM role do bạn chỉ định, nên họ <strong>không cần có quyền tạo EC2 trực tiếp</strong>. Đây là điểm mạnh nhất: cấp phát được mà không phải nới quyền</span></div>
+  <div><b>Phiên bản</b><span>Mỗi sản phẩm có nhiều phiên bản; bạn cập nhật template rồi đẩy phiên bản mới cho những stack đã triển khai</span></div>
+</div>
+<div class="note trap"><span class="nt">Đừng lẫn với AWS Marketplace</span>
+<p><strong>Service Catalog</strong> là danh mục <em>nội bộ</em> do chính quản trị viên của bạn soạn. <strong>Marketplace</strong> là chợ phần mềm của <em>bên thứ ba</em>. Đề hỏi "cho phép nhân viên tự triển khai tài nguyên nhưng chỉ theo cấu hình đã duyệt" → Service Catalog.</p></div>
+
+<h2>AWS CloudShell</h2>
+<p>Một shell Linux chạy ngay trong Console, đã cài sẵn AWS CLI, Python, Node.js và git, và <strong>đã được xác thực bằng chính danh tính bạn đang đăng nhập</strong>.</p>
+<ul>
+<li><strong>Không cần access key.</strong> Đây là điểm quan trọng nhất về mặt bảo mật: bạn chạy lệnh CLI mà không phải tạo và lưu credential dài hạn ở đâu cả.</li>
+<li><strong>Miễn phí</strong>, có 1 GB lưu trữ cá nhân mỗi Region được giữ lại giữa các phiên.</li>
+<li>Phiên tự đóng sau khoảng 20 phút không thao tác; mọi thứ ngoài thư mục home sẽ mất.</li>
+</ul>
+<div class="note warn"><span class="nt">CloudShell không phải cách vào EC2</span>
+<p>CloudShell là môi trường để <em>gọi API của AWS</em>. Muốn vào bên trong một EC2 instance thì dùng <strong>Session Manager</strong>. Hai thứ này hay bị đặt cạnh nhau trong cùng một câu hỏi bốn lựa chọn.</p></div>
 `
 },
 {
