@@ -33,7 +33,7 @@ AWSX.route('luyen-de', function(){
   });
   h += '</div>';
 
-  h += '<div class="ph" style="margin:0 0 12px"><span class="eyebrow">Theo module</span><h2 style="font-size:19px">11 module</h2></div>';
+  h += '<div class="ph" style="margin:0 0 12px"><span class="eyebrow">Theo module</span><h2 style="font-size:19px">'+AWSX.modules.length+' module</h2></div>';
   h += '<div class="grid g3">';
   AWSX.modules.forEach(function(m){
     var qs = AWSX.questions.filter(function(q){ return q.m===m.id; });
@@ -173,7 +173,7 @@ AWSX.route('thi-thu', function(){
     '<li>Không có điểm âm — đừng bỏ trống câu nào.</li>'+
     '<li>Câu nhiều đáp án phải chọn đúng số lượng, không có điểm từng phần.</li></ul></div>';
   h += '<div class="card pad-lg"><span class="eyebrow">Lịch sử của bạn</span>';
-  if(!ex.length) h += '<p style="font-size:13.5px;color:var(--ink-2);margin:9px 0 0">Chưa có lần thi nào. Nên thi thử lần đầu khi đã học xong khoảng 8 trong 11 module — thi quá sớm chỉ làm bạn mất tinh thần mà không thu được thông tin gì hữu ích.</p>';
+  if(!ex.length) h += '<p style="font-size:13.5px;color:var(--ink-2);margin:9px 0 0">Chưa có lần thi nào. Nên thi thử lần đầu khi đã học xong khoảng 8 trong '+AWSX.modules.length+' module — thi quá sớm chỉ làm bạn mất tinh thần mà không thu được thông tin gì hữu ích.</p>';
   else {
     h += '<div class="bars" style="margin:12px 0 10px">';
     ex.slice(-20).forEach(function(e){

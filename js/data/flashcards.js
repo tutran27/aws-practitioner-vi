@@ -232,3 +232,47 @@ AWSX.addC('m9',[
 ['CodePipeline tự build và deploy không?','<b>Không</b> — nó là nhạc trưởng: phát hiện commit mới, gọi CodeBuild, chờ kết quả, rồi gọi CodeDeploy.'],
 ['CodeArtifact, ECR và S3 lưu gì?','<b>CodeArtifact</b> lưu thư viện và package (npm, pip, Maven) · <b>ECR</b> lưu container image · <b>S3</b> lưu artifact build và mọi thứ khác.']
 ]);
+
+/* Bổ sung từ slide Day 10–22 */
+AWSX.addC('m6',[
+['Năm địa chỉ AWS giữ trong mỗi subnet là những địa chỉ nào?','<b>Network</b> · <b>Network+1</b> VPC Router · <b>Network+2</b> DNS resolver · <b>Network+3</b> dự trữ · <b>Broadcast</b>. Một /20 còn 4.091 địa chỉ dùng được.'],
+['VPC Router nằm ở địa chỉ nào của mỗi subnet?','<b>subnet + 1</b>. Subnet 10.16.32.0/20 thì router ở 10.16.32.1. Nó có mặt trên mọi subnet, luôn sẵn sàng, tự mở rộng, và hành vi do route table điều khiển.'],
+['Ba tính chất của DHCP Option Set?','Một VPC gắn <b>tối đa 1</b> Option Set · Option Set <b>không sửa được</b>, phải tạo mới · Instance đang chạy chỉ nhận thông số mới sau khi <b>DHCP renew</b>.'],
+['Main route table khác Custom route table thế nào?','Mỗi VPC có sẵn <b>một Main RT</b>. Gắn custom RT vào subnet thì subnet <b>rời khỏi Main RT</b>. Một subnet thuộc đúng một RT; một RT gắn được nhiều subnet.'],
+['Dải ephemeral port của Amazon Linux, Windows và ELB?','Amazon Linux <b>32768–61000</b> · Windows Server 2008+ <b>49152–65535</b> · ELB, NAT Gateway, Lambda <b>1024–65535</b>.'],
+['Custom NACL mới tạo có hành vi gì?','<b>Chặn tất cả</b> — chỉ có hai luật <span class="mono">*</span> DENY inbound và outbound. Khác NACL mặc định của VPC vốn cho phép mọi traffic.'],
+['Self-reference của Security Group là gì?','SG tham chiếu <b>chính nó</b>: mọi tài nguyên mang SG đó giao tiếp được với nhau. Dùng cho cụm database, cụm cache, node trong cluster — IP đổi không ảnh hưởng.'],
+['Quan hệ SG–ENI và NACL–Subnet?','SG với ENI là <b>N–N</b>, quyền gộp lại. Một subnet gắn <b>đúng một</b> NACL; một NACL gắn được nhiều subnet. Nhớ: <b>NACL → Subnet, SG → ENI → Instance</b>.']
+]);
+AWSX.addC('m7',[
+['Thứ gì thực sự mang IP, MAC và Security Group của EC2?','<b>ENI</b> — Elastic Network Interface. Đó là lý do ENI phụ tháo sang instance khác cùng AZ sẽ mang theo cả IP, MAC và SG.'],
+['Giới hạn mặc định của Elastic IP?','<b>5 EIP mỗi Region</b>, muốn hơn phải xin AWS. Chỉ miễn phí khi đang gắn vào instance <b>đang chạy</b>.'],
+['Năm điều khi copy AMI sang Region khác?','Snapshot copy theo · AMI ID <b>khác</b> · <b>Không ràng buộc</b> nguồn–đích · <b>Không mất phí</b> copy · <b>Không copy được</b> AMI từ Marketplace.'],
+['AMI là global hay regional?','<b>Regional</b> và mặc định <b>private</b>. Implicit permission = chỉ chủ sở hữu; explicit permission = cấp cho account cụ thể.'],
+['Năm khái niệm của ECS xếp từ nhỏ tới lớn?','<b>Container Definition</b> (image, port, env) → <b>Task Definition</b> (CPU, RAM, launch type, Task Role) → <b>Task Role</b> → <b>Service</b> (số bản sao, HA) → <b>Cluster</b>.'],
+['Task khác Service trong ECS thế nào?','<b>Task</b> là một lần chạy rồi kết thúc — hợp job theo lô. <b>Service</b> giữ cho một số lượng task luôn sống — hợp ứng dụng web.'],
+['Cấu trúc của Amazon ECR?','Mỗi account có <b>1 public + 1 private registry</b>. Registry → nhiều repository → nhiều image → nhiều tag. Quét lỗ hổng basic và enhanced (Inspector).'],
+['Đổi instance type có gián đoạn không?','<b>Có</b> — bắt buộc stop → change → start. Đây là lý do scale out được ưa dùng hơn scale up cho hệ thống chạy liên tục.']
+]);
+AWSX.addC('m8',[
+['S3 Website endpoint khác REST API endpoint ở điểm nào quan trọng nhất?','<b>Website endpoint KHÔNG hỗ trợ SSL</b>, chỉ GET và HEAD, chỉ nội dung public, trả HTML. Muốn HTTPS phải đặt CloudFront phía trước.'],
+['DELETE một object khi versioning đang bật sẽ làm gì?','Tạo <b>delete marker</b> — dữ liệu cũ vẫn còn và đọc được nếu chỉ định version ID. Xoá delete marker thì object sống lại.'],
+['Bốn ràng buộc của S3 Versioning?','Không tắt được, chỉ <b>suspended</b> · Trả tiền cho <b>mọi phiên bản</b> · Muốn chi phí = 0 phải xoá bucket · Mất khoảng <b>15 phút</b> để kích hoạt.'],
+['MFA Delete yêu cầu mã MFA cho việc gì?','Hai việc: <b>đổi trạng thái versioning</b> và <b>xoá vĩnh viễn một version</b>. Lớp phòng vệ cuối chống ransomware và xoá nhầm.'],
+['Năm mô hình dữ liệu và dịch vụ AWS tương ứng?','Relational → RDS/Aurora · Key-Value → DynamoDB · Wide-Column → Keyspaces · Document → DocumentDB · Graph → Neptune.'],
+['Wide-column database là gì?','NoSQL lưu <b>theo cột</b>, số cột mỗi hàng <b>có thể khác nhau</b> và mỗi cột có kiểu dữ liệu riêng. Hợp dữ liệu thưa. Trên AWS là Amazon Keyspaces.'],
+['Ba kiểu tác vụ của DMS?','<b>Full Load</b> chép một lần · <b>CDC</b> chỉ bắt thay đổi · <b>Full Load + CDC</b> chép rồi đồng bộ liên tục — <b>downtime gần bằng không</b>.'],
+['Ràng buộc bắt buộc của DMS?','<b>Ít nhất một endpoint phải nằm trên AWS</b>. Khác loại database thì cần thêm Schema Conversion Tool.'],
+['Thời gian lưu tối thiểu của các storage class S3?','Standard-IA và One Zone-IA <b>30 ngày</b> · Glacier Instant và Flexible <b>90 ngày</b> · Deep Archive <b>180 ngày</b>.']
+]);
+AWSX.addC('m9',[
+['Namespace và Dimension của CloudWatch khác nhau thế nào?','<b>Namespace</b> là ngăn chứa metric, ví dụ <span class="mono">AWS/EC2</span>. <b>Dimension</b> là cặp tên–giá trị phân biệt đối tượng, ví dụ <span class="mono">InstanceId = i-0a1b</span>.'],
+['Ba tham số của một CloudWatch alarm?','<b>Period</b> độ dài mỗi mốc · <b>Evaluation Periods</b> số mốc xem xét · <b>Datapoints to Alarm</b> số mốc phải vượt ngưỡng. "2 trên 3" chống cảnh báo giả.'],
+['Metric filter của CloudWatch Logs làm gì?','Biến <b>nội dung log</b> thành metric — ví dụ đếm số dòng chứa ERROR — để đặt alarm trên con số đó.'],
+['Giới hạn của SQS?','Message tối đa <b>256 KB</b> · mỗi <b>64 KB</b> tính một request · lô tối đa <b>10 message</b> · lưu tối đa <b>14 ngày</b>.'],
+['Vì sao SQS khoá message thay vì xoá ngay?','Để consumer chết giữa chừng thì message <b>mở lại</b> cho consumer khác — bảo đảm mỗi việc được làm <b>ít nhất một lần</b>. Đổi lại xử lý nên idempotent.'],
+['Bốn phase của buildspec.yml?','<span class="mono">install</span> → <span class="mono">pre_build</span> → <span class="mono">build</span> → <span class="mono">post_build</span>, cộng mục <span class="mono">artifacts</span>. File này thuộc <b>CodeBuild</b>.'],
+['Lifecycle hook của CodeDeploy theo thứ tự?','ApplicationStop → DownloadBundle → BeforeInstall → Install → AfterInstall → ApplicationStart → <b>ValidateService</b>. Hook cuối trả lỗi thì tự rollback.'],
+['Ba file cấu hình và dịch vụ tương ứng?','<span class="mono">buildspec.yml</span> → CodeBuild · <span class="mono">appspec.yml</span> → CodeDeploy · <span class="mono">template.yml</span> → CloudFormation.'],
+['CodePipeline có ba tầng khái niệm nào?','<b>Pipeline</b> → <b>Stage</b> (có thể cần phê duyệt thủ công) → <b>Action</b> (tuần tự hoặc song song). Artifact giữa các stage lưu trong <b>S3</b>.']
+]);

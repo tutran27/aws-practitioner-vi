@@ -115,7 +115,7 @@ function buildNav(){
       U.esc(t[1])+'</a>';
   });
   html += '</div>';
-  html += '<div class="navsec eyebrow">11 module</div><div style="display:flex;flex-direction:column;gap:1px">';
+  html += '<div class="navsec eyebrow">'+AWSX.modules.length+' module</div><div style="display:flex;flex-direction:column;gap:1px">';
   AWSX.modules.forEach(function(m){
     var st = P.modStat(m.id);
     var cls = st.done===0 ? '' : (st.done>=st.total ? 'done' : 'part');
@@ -146,7 +146,7 @@ function buildIndex(){
 function palSearch(q){
   q = q.trim().toLowerCase();
   var res = U.$('#palRes');
-  if(q.length < 2){ palItems = []; res.innerHTML = '<div class="palempty">Gõ ít nhất 2 ký tự để tìm trong 88 bài học và 143 dịch vụ.</div>'; return; }
+  if(q.length < 2){ palItems = []; res.innerHTML = '<div class="palempty">Gõ ít nhất 2 ký tự để tìm trong '+AWSX.order.length+' bài học và '+AWSX.glossary.length+' dịch vụ.</div>'; return; }
   var terms = q.split(/\s+/);
   var hits = buildIndex().map(function(it){
     var sc = 0, tl = it.t.toLowerCase();

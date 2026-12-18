@@ -37,7 +37,7 @@ AWSX.route('tong-quan', function(){
       '<div class="row"><a class="btn primary" href="#bai-'+next.id+'">Mở bài học</a>'+
       '<span class="pill">'+nm.n+' · '+U.esc(nm.title)+'</span><span class="pill">'+next.mins+' phút</span></div></div>';
   } else {
-    h += '<div class="card pad-lg"><span class="eyebrow">Đã học hết</span><h3 style="font-size:17px;margin:7px 0 4px">Bạn đã đi qua cả 88 bài</h3>'+
+    h += '<div class="card pad-lg"><span class="eyebrow">Đã học hết</span><h3 style="font-size:17px;margin:7px 0 4px">Bạn đã đi qua cả '+all.total+' bài</h3>'+
       '<p style="font-size:13.5px;color:var(--ink-2);margin-bottom:12px">Giai đoạn này nên dành cho thi thử và sổ câu sai.</p>'+
       '<div class="row"><a class="btn primary" href="#thi-thu">Thi thử 65 câu</a><a class="btn" href="#so-cau-sai">Sổ câu sai</a></div></div>';
   }
@@ -61,7 +61,7 @@ AWSX.route('tong-quan', function(){
   h += '</div>';
 
   /* tiến độ module */
-  h += '<div class="ph" style="margin-bottom:14px"><span class="eyebrow">Tiến độ 11 module</span><h2 style="font-size:19px">Lộ trình</h2></div>';
+  h += '<div class="ph" style="margin-bottom:14px"><span class="eyebrow">Tiến độ '+AWSX.modules.length+' module</span><h2 style="font-size:19px">Lộ trình</h2></div>';
   h += '<div class="grid g3" style="margin-bottom:26px">';
   AWSX.modules.forEach(function(m){
     var st = P.modStat(m.id);
@@ -90,7 +90,7 @@ AWSX.route('tong-quan', function(){
 /* ---------------- Lộ trình ---------------- */
 AWSX.route('lo-trinh', function(){
   var all = P.allStat();
-  var h = '<div class="page"><div class="ph"><span class="eyebrow">11 module · 88 bài · '+AWSX.order.reduce(function(s,i){return s+AWSX.lessons[i].mins;},0)+' phút đọc</span>'+
+  var h = '<div class="page"><div class="ph"><span class="eyebrow">'+AWSX.modules.length+' module · '+AWSX.order.length+' bài · '+AWSX.order.reduce(function(s,i){return s+AWSX.lessons[i].mins;},0)+' phút đọc</span>'+
     '<h1>Lộ trình học</h1><p>Thứ tự dưới đây đi từ khái niệm nền tới dịch vụ cụ thể. Nếu đang gấp, ưu tiên module 04 và 06–09 vì chúng phủ 64% đề thi.</p></div>';
   h += '<div class="card pad-lg" style="margin-bottom:22px"><div class="mrow"><span class="lbl">Toàn bộ chương trình</span><span class="val">'+all.done+'/'+all.total+' bài · '+U.pct(all.done,all.total)+'%</span>'+meter(all.done,all.total,'b')+'</div></div>';
   h += '<div class="grid" style="gap:12px">';

@@ -170,3 +170,16 @@ AWSX.addG([
 ['AWS Professional Services','Migration','Đội tư vấn của chính AWS, làm cùng bạn trong dự án di chuyển hoặc chuyển đổi.',''],
 ['AWS Partner Network','Migration','Mạng đối tác: Consulting Partner (tư vấn, triển khai) và Technology Partner (sản phẩm chạy trên AWS).','Từ khoá "cần đơn vị bên ngoài giúp triển khai".']
 ]);
+
+AWSX.addG([
+['DHCP Option Set','Networking','Khai báo DNS server, domain name, NTP server cho mọi instance trong VPC.','Không sửa được sau khi tạo. Một VPC gắn tối đa 1; instance đang chạy cần DHCP renew mới nhận.'],
+['VPC Router','Networking','Router ảo trong VPC, có interface ở địa chỉ subnet+1 của mọi subnet.','Luôn sẵn sàng, tự mở rộng. Hành vi do route table điều khiển.'],
+['Elastic Network Interface','Networking','Card mạng ảo mang private IP, MAC address và Security Group của một tài nguyên.','SG gắn vào ENI chứ không gắn vào instance. ENI phụ di chuyển được sang instance khác cùng AZ.'],
+['ECS Task Definition','Compute','Bản thiết kế của một đơn vị chạy: container, CPU, RAM, launch type và Task Role.','Container Definition < Task Definition < Service < Cluster. Task Role là cách đúng cấp quyền cho container.'],
+['AWS CodeDeploy agent','DevTools','Tác tử cài trên EC2 hoặc máy on-premise để CodeDeploy triển khai được lên máy đó.','Chỉ cần cho EC2 và on-premise; Lambda và ECS không cần.'],
+['buildspec.yml','DevTools','File cấu hình build của CodeBuild, gồm bốn phase install, pre_build, build, post_build.','Đặt ở thư mục gốc repository. Đừng lẫn với appspec.yml của CodeDeploy.'],
+['appspec.yml','DevTools','File cấu hình triển khai của CodeDeploy: files, resources, permissions và lifecycle hook.','Hook cuối ValidateService trả lỗi thì CodeDeploy tự rollback.'],
+['S3 Delete Marker','Storage','Dấu đánh dấu đã xoá, do S3 tạo khi DELETE một object trong bucket đã bật versioning.','Dữ liệu cũ vẫn còn. Xoá delete marker thì object sống lại.'],
+['S3 Website Endpoint','Storage','Địa chỉ phục vụ website tĩnh của bucket, trả về HTML và hỗ trợ chuyển hướng.','KHÔNG hỗ trợ SSL và chỉ nhận GET, HEAD. Muốn HTTPS phải đặt CloudFront phía trước.'],
+['DMS Replication Instance','Migration','Máy chủ thực thi quá trình di chuyển, nằm giữa source endpoint và target endpoint.','DMS Serverless bỏ hẳn việc quản lý instance này.']
+]);
