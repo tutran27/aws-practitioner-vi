@@ -183,3 +183,19 @@ AWSX.addG([
 ['S3 Website Endpoint','Storage','Địa chỉ phục vụ website tĩnh của bucket, trả về HTML và hỗ trợ chuyển hướng.','KHÔNG hỗ trợ SSL và chỉ nhận GET, HEAD. Muốn HTTPS phải đặt CloudFront phía trước.'],
 ['DMS Replication Instance','Migration','Máy chủ thực thi quá trình di chuyển, nằm giữa source endpoint và target endpoint.','DMS Serverless bỏ hẳn việc quản lý instance này.']
 ]);
+
+AWSX.addG([
+['Amazon WorkSpaces','End User Computing','Desktop ảo Windows hoặc Linux được quản lý hoàn toàn, dữ liệu giữ lại giữa các phiên.','Từ khoá "desktop", "thay thế laptop nhân viên". Tính tiền theo tháng hoặc theo giờ.'],
+['Amazon AppStream 2.0','End User Computing','Stream một ứng dụng cụ thể qua trình duyệt, môi trường không lưu trạng thái.','Từ khoá "stream ứng dụng", "phần mềm nặng trên máy yếu", phòng lab và lớp học.'],
+['Amazon WorkSpaces Secure Browser','End User Computing','Trình duyệt chạy trên cloud trong container dùng một lần, chỉ truyền hình ảnh về máy người dùng.','Tên cũ WorkSpaces Web. Từ khoá "nhà thầu", "BYOD", "chỉ cần vào web nội bộ".'],
+['AWS IoT Core','IoT','Cửa ngõ kết nối thiết bị vật lý với AWS qua MQTT, có xác thực từng thiết bị và Device Shadow.','Device Shadow cho phép làm việc khi thiết bị offline. Rules Engine định tuyến dữ liệu sang dịch vụ khác.'],
+['AWS Amplify','Front-End','Bộ công cụ dựng và triển khai ứng dụng web, mobile: hosting, CI/CD và các dịch vụ nền gắn sẵn.','Từ khoá "nhà phát triển frontend", "triển khai nhanh", "không muốn quản lý backend".'],
+['AWS AppSync','Front-End','Dịch vụ được quản lý cho GraphQL API, gộp dữ liệu từ nhiều nguồn trong một lần gọi.','Hỗ trợ real-time qua subscription và chế độ offline. Thấy chữ GraphQL là AppSync.'],
+['Service Quotas','Quản trị','Nơi xem hạn mức của mọi dịch vụ trong tài khoản và gửi yêu cầu nâng hạn mức.','Soft limit xin tăng được, hard limit thì không. Đặt được alarm trước khi chạm trần.'],
+['AWS License Manager','Quản trị','Theo dõi và áp quy tắc cho giấy phép phần mềm bên thứ ba mang lên AWS (BYOL).','Chặn được việc khởi chạy instance làm vượt số giấy phép, không chỉ cảnh báo.'],
+['AWS Elastic Disaster Recovery','Lưu trữ','Sao chép liên tục máy chủ sang AWS, chỉ dựng instance khi có sự cố. RPO tính bằng giây, RTO thường 5–20 phút.','Thế hệ kế tiếp của CloudEndure. Khác MGN ở chỗ DRS phòng hờ lâu dài, MGN chuyển hẳn một chiều.'],
+['AWS Application Discovery Service','Migration','Khảo sát hạ tầng on-premise: cấu hình, mức sử dụng và quan hệ phụ thuộc giữa các máy chủ.','Hai chế độ agentless qua vCenter và agent-based. Dữ liệu đổ vào Migration Hub.'],
+['Migration Evaluator','Migration','Dựng business case so sánh chi phí hiện tại với chi phí dự kiến trên AWS.','Tên cũ TSO Logic. Khác Pricing Calculator ở chỗ nó tự đo hạ tầng đang có.'],
+['AWS Application Migration Service','Migration','Dịch vụ rehost chính thức: sao chép liên tục máy chủ nguồn rồi cắt chuyển thành EC2 với downtime ngắn.','Viết tắt MGN, thay cho Server Migration Service đã ngừng.'],
+['AWS Backup','Lưu trữ','Nơi tập trung đặt chính sách sao lưu cho EBS, EFS, FSx, RDS, DynamoDB, EC2 và Storage Gateway.','Gán theo tag; Backup Vault Lock khoá WORM chống ransomware; sao chép liên Region được.']
+]);

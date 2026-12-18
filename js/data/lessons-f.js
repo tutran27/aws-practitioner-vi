@@ -84,7 +84,7 @@ body:`
 
 AWSX.addLessons('m7', [
 {
-id:'m7-8', title:'Beanstalk, Lightsail, Batch và Outposts', sub:'Bốn cách chạy workload mà slide không nhắc tới', mins:10,
+id:'m7-8', title:'Beanstalk, Lightsail, Batch và Outposts', sub:'Bốn cách chạy workload ngoài EC2 và Lambda', mins:10,
 body:`
 <p class="lead">Ngoài EC2, Lambda và container, AWS còn bốn dịch vụ compute xuất hiện đều trong đề. Điểm chung: mỗi cái đánh đổi <strong>quyền kiểm soát</strong> lấy <strong>công sức vận hành</strong> theo một cách riêng.</p>
 

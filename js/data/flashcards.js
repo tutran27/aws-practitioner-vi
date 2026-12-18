@@ -1,6 +1,9 @@
 /* Flashcard — i: id, m: module, q: mặt trước, a: mặt sau */
 AWSX.cards = [];
-AWSX.addC = function(m, arr){ arr.forEach(function(p,ix){ AWSX.cards.push({i:m+'-c'+(ix+1), m:m, q:p[0], a:p[1]}); }); };
+AWSX.addC = function(m, arr){
+  var base = AWSX.cards.filter(function(c){ return c.m === m; }).length;
+  arr.forEach(function(p,ix){ AWSX.cards.push({i:m+'-c'+(base+ix+1), m:m, q:p[0], a:p[1]}); });
+};
 
 AWSX.addC('m0',[
 ['CLF-C02 có bao nhiêu câu và bao nhiêu câu tính điểm?','65 câu trong 90 phút. Chỉ <b>50 câu tính điểm</b>, 15 câu còn lại là câu thử nghiệm và không được đánh dấu.'],
@@ -140,7 +143,6 @@ AWSX.addC('m7',[
 ['Giới hạn của AWS Lambda?','Chạy tối đa <b>15 phút</b> mỗi lần gọi, stateless, tính tiền theo số lần gọi và thời gian × bộ nhớ. Không gọi thì không mất tiền.'],
 ['ECS, EKS, Fargate khác nhau thế nào?','<b>ECS</b> bộ điều phối riêng của AWS · <b>EKS</b> Kubernetes được quản lý · <b>Fargate</b> không phải bộ điều phối, mà là chế độ chạy serverless cho ECS và EKS.'],
 ['Elastic Beanstalk làm gì?','Bạn đưa code lên, nó tự dựng EC2, ELB, Auto Scaling theo best practice. <b>Miễn phí</b>, chỉ trả tiền tài nguyên bên dưới.'],
-['Amazon Lightsail dành cho ai?','Người cần một máy chủ ảo đơn giản <b>giá cố định hằng tháng</b>, có blueprint WordPress và LAMP sẵn. Kiểu VPS.']
 ]);
 
 AWSX.addC('m8',[
@@ -275,4 +277,35 @@ AWSX.addC('m9',[
 ['Lifecycle hook của CodeDeploy theo thứ tự?','ApplicationStop → DownloadBundle → BeforeInstall → Install → AfterInstall → ApplicationStart → <b>ValidateService</b>. Hook cuối trả lỗi thì tự rollback.'],
 ['Ba file cấu hình và dịch vụ tương ứng?','<span class="mono">buildspec.yml</span> → CodeBuild · <span class="mono">appspec.yml</span> → CodeDeploy · <span class="mono">template.yml</span> → CloudFormation.'],
 ['CodePipeline có ba tầng khái niệm nào?','<b>Pipeline</b> → <b>Stage</b> (có thể cần phê duyệt thủ công) → <b>Action</b> (tuần tự hoặc song song). Artifact giữa các stage lưu trong <b>S3</b>.']
+]);
+
+/* Bổ sung cho các dịch vụ in-scope mới phủ */
+AWSX.addC('m3',[
+['Bốn chặng của một dự án di chuyển và dịch vụ tương ứng?','<b>Khảo sát</b> Application Discovery Service → <b>Ước tính</b> Migration Evaluator → <b>Thực thi</b> MGN / DMS / Snow Family → <b>Theo dõi</b> Migration Hub.'],
+['Application Discovery Service có hai chế độ nào?','<b>Agentless</b> qua VMware vCenter, chỉ thấy mức máy ảo. <b>Agent-based</b> cài lên từng máy, thấy cả tiến trình và kết nối mạng nên dựng được sơ đồ phụ thuộc.'],
+['Migration Evaluator khác Pricing Calculator thế nào?','<b>Migration Evaluator</b> tự đo hạ tầng đang có rồi ra business case. <b>Pricing Calculator</b> để bạn tự nhập cấu hình mong muốn — dùng khi thiết kế hệ thống mới.'],
+['Migration Hub làm gì và không làm gì?','<b>Theo dõi</b> tiến độ toàn dự án trên một màn hình, gom dữ liệu từ Discovery Service, MGN và DMS. Nó <b>không tự di chuyển</b> gì cả.']
+]);
+AWSX.addC('m7',[
+['Ba dịch vụ End User Computing và điểm phân biệt?','<b>WorkSpaces</b> cả desktop, giữ dữ liệu · <b>AppStream 2.0</b> một ứng dụng, không lưu trạng thái · <b>WorkSpaces Secure Browser</b> chỉ một trình duyệt trong container dùng một lần.'],
+['Từ khoá nhận dạng ba dịch vụ EUC?','"Desktop" hoặc "thay laptop nhân viên" → <b>WorkSpaces</b>. "Stream ứng dụng", "phần mềm nặng máy yếu" → <b>AppStream</b>. "Nhà thầu", "BYOD", "chỉ cần vào web nội bộ" → <b>Secure Browser</b>.'],
+['WorkSpaces tính tiền thế nào?','Hai kiểu: <b>theo tháng</b> cho người dùng toàn thời gian, <b>theo giờ</b> cho người dùng không thường xuyên. Desktop là persistent nên giữ file giữa các phiên.']
+]);
+AWSX.addC('m8',[
+['AWS Backup khác Elastic Disaster Recovery thế nào?','<b>Backup</b> lấy lại dữ liệu đã mất. <b>DRS</b> chạy lại cả hệ thống ở nơi khác. Backup trả lời "khôi phục file", DRS trả lời "trung tâm dữ liệu cháy".'],
+['RPO và RTO của Elastic Disaster Recovery?','<b>RPO</b> tính bằng giây, có thể dưới một giây. <b>RTO</b> thường <b>5–20 phút</b>, phụ thuộc chủ yếu vào thời gian khởi động hệ điều hành.'],
+['Vì sao DRS rẻ hơn một site dự phòng thật?','Lúc bình thường <b>không có EC2 instance nào chạy</b> — chỉ tốn lưu trữ giá rẻ và một máy chủ sao chép nhỏ. Instance đầy đủ chỉ được dựng khi có sự cố.'],
+['DRS khác MGN ở điểm nào?','Cùng sao chép máy chủ sang AWS, khác ở mục đích: <b>MGN</b> chuyển hẳn rồi tắt máy cũ, đi một chiều. <b>DRS</b> giữ máy cũ chạy, chỉ bật bản sao khi có sự cố.'],
+['Backup Vault Lock là gì?','Khoá bản sao lưu ở chế độ <b>WORM</b> — không ai xoá được, kể cả root user. Lá chắn cuối cùng trước ransomware và xoá nhầm.']
+]);
+AWSX.addC('m9',[
+['OpenSearch khác Athena, Redshift và Kendra thế nào?','<b>OpenSearch</b> tìm kiếm toàn văn và phân tích log · <b>Athena</b> SQL trên file S3 · <b>Redshift</b> data warehouse · <b>Kendra</b> hỏi bằng ngôn ngữ tự nhiên trên tài liệu nội bộ.'],
+['Từ khoá nhận dạng OpenSearch?','<b>"Tìm kiếm"</b> đi kèm <b>"khối lượng lớn"</b>, hoặc <b>"phân tích log tập trung từ nhiều nguồn"</b>. Chỉ "lưu và xem log" thì là CloudWatch Logs.'],
+['AppSync khác API Gateway thế nào?','<b>API Gateway</b> cho REST và WebSocket, mỗi endpoint trả hình dạng cố định. <b>AppSync</b> cho <b>GraphQL</b> — client tự chọn trường cần, một lần gọi gom nhiều nguồn. Thấy chữ GraphQL là AppSync.'],
+['Ba thứ AWS Amplify gói sẵn cho frontend?','<b>Hosting</b> kèm CDN và HTTPS · <b>CI/CD</b> nối với Git, push là tự build và deploy · các dịch vụ nền gắn sẵn (Cognito, S3, API, database).'],
+['Device Shadow của IoT Core giải quyết gì?','Bản sao trạng thái thiết bị lưu trên cloud, nên ứng dụng <b>đọc và ghi được khi thiết bị đang offline</b>; thiết bị online lại sẽ tự đồng bộ.'],
+['Vì sao IoT Core chứ không phải Kinesis?','Kinesis nhận luồng dữ liệu nhưng <b>không quản lý danh tính thiết bị</b>, không nói MQTT và không có device shadow. Thấy cảm biến, thiết bị, nhà máy, xe → IoT Core.'],
+['Service Quotas dùng khi nào?','Khi cần <b>xem hạn mức</b> của một dịch vụ và <b>xin nâng</b>. Soft limit xin tăng được, hard limit thì không. Trusted Advisor chỉ cảnh báo khi sắp chạm trần.'],
+['License Manager giải quyết vấn đề gì?','Theo dõi giấy phép phần mềm bên thứ ba mang lên AWS (<b>BYOL</b>) và <b>chặn</b> việc khởi chạy instance làm vượt số giấy phép, thay vì chỉ cảnh báo sau khi đã vi phạm.'],
+['Phân biệt License Manager, Marketplace và Artifact?','<b>License Manager</b> quản lý giấy phép phần mềm bên thứ ba · <b>Marketplace</b> nơi mua phần mềm có sẵn giấy phép · <b>Artifact</b> nơi tải báo cáo tuân thủ của chính AWS.']
 ]);

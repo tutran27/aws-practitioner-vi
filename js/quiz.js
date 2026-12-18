@@ -195,8 +195,16 @@ AWSX.route('thi-thu', function(){
 });
 
 function pickExam(n){
-  var want = { D1: Math.round(n*0.24), D2: Math.round(n*0.30), D3: Math.round(n*0.34), D4: 0 };
-  want.D4 = n - want.D1 - want.D2 - want.D3;
+  /* Chia theo trọng số đề thật bằng phương pháp phần dư lớn nhất, để tổng luôn
+     đúng n mà không miền nào bị làm tròn mất suất — Math.round đơn lẻ hay ăn mất
+     của D4 vì nó có trọng số nhỏ nhất. */
+  var w = { D1:0.24, D2:0.30, D3:0.34, D4:0.12 }, want = {}, used = 0;
+  var rem = Object.keys(w).map(function(d){
+    var exact = n * w[d]; want[d] = Math.floor(exact); used += want[d];
+    return { d:d, r: exact - want[d] };
+  });
+  rem.sort(function(a,b){ return b.r - a.r; });
+  for(var k = 0; k < n - used; k++) want[rem[k % rem.length].d]++;
   var out = [];
   Object.keys(want).forEach(function(d){
     var pool = U.shuffle(AWSX.questions.filter(function(q){ return q.d===d; }));
